@@ -182,6 +182,9 @@ Dua model yang digunakan:
              v
        CONFIDENCE SCORE
 
+```
+
+
 ## 7. Dataset
 
 LeafCare AI menggunakan dataset gambar daun mangga dan gambar pembanding untuk membangun dua tahap klasifikasi.
