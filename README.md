@@ -2,6 +2,11 @@
 
 ### Sistem Deteksi Daun Mangga dan Klasifikasi Penyakit Menggunakan Convolutional Neural Network (CNN) dan MobileNetV2 Berbasis Website
 
+## 🌐 Live Demo
+
+Aplikasi LeafCare AI dapat diakses secara online melalui Streamlit Community Cloud.
+
+**Link Aplikasi:** https://leafcare-ai-devcherie.streamlit.app/
 <p align="center">
   <b>Deep Learning-Based Mango Leaf Detection and Disease Classification System</b>
 </p>
