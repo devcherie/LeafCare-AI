@@ -1,0 +1,9 @@
+,Anthracnose,Bacterial_Canker,Cutting_Weevil,Die_Back,Gall_Midge,Healthy,Powdery_Mildew,Sooty_Mould
+Anthracnose,118,1,0,0,1,0,0,0
+Bacterial_Canker,0,118,0,0,0,1,0,1
+Cutting_Weevil,0,0,120,0,0,0,0,0
+Die_Back,0,0,0,120,0,0,0,0
+Gall_Midge,0,0,0,0,118,0,1,1
+Healthy,0,0,0,1,0,119,0,0
+Powdery_Mildew,0,0,0,0,3,3,113,1
+Sooty_Mould,0,0,0,0,3,0,1,116

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dataset dan cache
+dataset/
+.ipynb_checkpoints/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Model eksperimen: hanya izinkan 4 model yang digunakan aplikasi
+models/*
+!models/legacy_8class/
+!models/detection_cnn_v2_best.keras
+!models/detection_mobilenet_v2_best.keras
+
+models/legacy_8class/*
+!models/legacy_8class/cnn_best.keras
+!models/legacy_8class/mobilenet_best.keras
