@@ -5,7 +5,6 @@
   <b>Deep Learning-Based Mango Leaf Detection and Disease Classification System</b>
 </p>
 
-Aplikasi LeafCare AI dapat diakses secara online melalui Streamlit Community Cloud.
 
 **Link Aplikasi:** https://leafcare-ai-devcherie.streamlit.app/
 ---
