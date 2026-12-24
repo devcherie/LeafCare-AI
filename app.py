@@ -311,7 +311,6 @@ CLASS_INFO = {
         "Penyakit jamur jelaga yang menimbulkan lapisan gelap pada daun."
 }
 
-
 # ==========================================
 # LOAD MODELS
 # ==========================================
@@ -322,24 +321,34 @@ def load_models():
     # Tahap 1: deteksi daun mangga atau bukan
     detectors = {
         "CNN": tf.keras.models.load_model(
-            "model/detection_cnn_v2_best.keras"
+            "models/detection_cnn_v2_best.keras"
         ),
         "MobileNetV2": tf.keras.models.load_model(
-            "model/detection_mobilenet_v2_best.keras"
+            "models/detection_mobilenet_v2_best.keras"
         )
     }
 
     # Tahap 2: klasifikasi 8 kategori MLD24
     classifiers = {
         "CNN": tf.keras.models.load_model(
-            "model/legacy_8class/cnn_best.keras"
+            "models/legacy_8class/cnn_best.keras"
         ),
         "MobileNetV2": tf.keras.models.load_model(
-            "model/legacy_8class/mobilenet_best.keras"
+            "models/legacy_8class/mobilenet_best.keras"
         )
     }
 
     return detectors, classifiers
+
+
+@st.cache_resource
+def load_test_data(model_type):
+    _, _, test_ds = load_datasets(model_type)
+    return test_ds
+
+
+DETECTORS, MODELS = load_models()
+
 
 # ==========================================
 # HELPER FUNCTIONS
