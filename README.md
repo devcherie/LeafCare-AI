@@ -693,43 +693,36 @@ Grafik training:
 Berikut gambaran struktur direktori LeafCare AI:
 
 ```text
+
 LeafCare-AI/
+│
+├── dataset/
+│   └── split/
+│       ├── test/
+│       ├── train/
+│       └── val/
+│
+├── models/
+│   ├── detection_cnn_v2_best.keras
+│   ├── detection_mobilenet_v2_best.keras
+│   └── legacy_8class/
+│
+├── results/
+│   ├── final_8class/
+│   ├── legacy_8class/
+│   ├── training_plots/
+│   └── file hasil evaluasi dan training lainnya
+│
+├── scripts/
+│   └── file Python untuk training, testing, evaluasi,
+│       pengolahan dataset, dan pembuatan model
 │
 ├── app.py
 ├── preprocessing.py
 ├── requirements.txt
 ├── README.md
-├── .gitignore
-│
-├── models/
-│   ├── detection_cnn_v2_best.keras
-│   ├── detection_mobilenet_v2_best.keras
-│   │
-│   └── legacy_8class/
-│       ├── cnn_best.keras
-│       └── mobilenet_best.keras
-│
-├── results/
-│   ├── final_8class/
-│   │   ├── cnn_report.csv
-│   │   ├── cnn_confusion_matrix.csv
-│   │   ├── mobilenetv2_report.csv
-│   │   ├── mobilenetv2_confusion_matrix.csv
-│   │   └── model_comparison.csv
-│   │
-│   ├── training_plots/
-│   │   ├── detection_accuracy.png
-│   │   ├── detection_loss.png
-│   │   ├── classification_accuracy.png
-│   │   └── classification_loss.png
-│   │
-│   └── ...
-│
-├── dataset/
-│   └── Dataset disimpan secara lokal dan tidak diunggah ke GitHub.
-│
-└── .venv/
-    └── Virtual environment lokal.
+└── .gitignore
+
 ```
 
 Keterangan:
@@ -741,9 +734,9 @@ Keterangan:
 | `requirements.txt` | Daftar library dan dependensi proyek |
 | `models/` | Menyimpan model Deep Learning |
 | `models/legacy_8class/` | Menyimpan model klasifikasi penyakit delapan kelas |
-| `results/` | Menyimpan hasil evaluasi dan visualisasi |
+| `results/` |Menyimpan hasil training, evaluasi, dan visualisasi |
 | `dataset/` | Menyimpan dataset gambar secara lokal |
-| `.venv/` | Lingkungan Python lokal |
+| `scripts/` | Menyimpan kode Python pendukung proyek |
 | `.gitignore` | Mengatur file yang tidak disertakan dalam Git |
 
 **Catatan:** Dataset dan virtual environment tidak disertakan dalam repository GitHub karena ukurannya besar dan tidak diperlukan untuk mengunduh kode sumber.
