@@ -340,7 +340,6 @@ def load_models():
     }
 
     return detectors, classifiers
-```
 
 # ==========================================
 # HELPER FUNCTIONS
