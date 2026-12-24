@@ -1,257 +1,191 @@
 # 🍃 LeafCare AI
 
-### Sistem Deteksi Daun Mangga dan Klasifikasi Penyakit Menggunakan Convolutional Neural Network (CNN) dan MobileNetV2 Berbasis Website
-<p align="center">
-  <b>Deep Learning-Based Mango Leaf Detection and Disease Classification System</b>
-</p>
+### Sistem Deteksi Daun Mangga dan Klasifikasi Penyakit Menggunakan CNN dan MobileNetV2 Berbasis Website
 
-*Link Aplikasi:* https://leafcare-ai-devcherie.streamlit.app/
+**Deep Learning-Based Mango Leaf Detection and Disease Classification System**
+
+- **Aplikasi:** https://leafcare-ai-devcherie.streamlit.app/
+- **Repository:** https://github.com/devcherie/LeafCare-AI
+
 ---
 
 ## 1. Project Overview
 
-**LeafCare AI** merupakan sistem berbasis website yang dikembangkan untuk mendeteksi apakah sebuah gambar merupakan daun mangga serta mengidentifikasi penyakit atau kondisi sehat pada daun mangga menggunakan teknologi Deep Learning.
+**LeafCare AI** merupakan aplikasi berbasis website yang dikembangkan untuk mendeteksi gambar daun mangga dan mengidentifikasi penyakit atau kondisi sehat pada daun menggunakan teknologi Deep Learning.
 
-Sistem ini mengimplementasikan dua arsitektur Deep Learning, yaitu **Convolutional Neural Network (CNN)** dan **MobileNetV2**. Kedua model digunakan untuk membandingkan performa dalam proses deteksi daun mangga dan klasifikasi penyakit.
+Proyek ini mengimplementasikan dua arsitektur model, yaitu **Convolutional Neural Network (CNN)** dan **MobileNetV2**. Kedua model digunakan untuk membandingkan performa dalam proses deteksi daun mangga dan klasifikasi penyakit.
 
-LeafCare AI menggunakan pendekatan klasifikasi dua tahap (*two-stage classification*) agar sistem dapat memeriksa objek terlebih dahulu sebelum melakukan identifikasi penyakit.
+Sistem menerapkan pendekatan **Two-Stage Classification** melalui dua tahapan:
 
-Aplikasi dikembangkan menggunakan Python, TensorFlow/Keras, dan Streamlit sehingga pengguna dapat melakukan pengujian gambar melalui antarmuka website tanpa harus menjalankan kode pemrograman secara langsung.
+1. **Deteksi:** menentukan apakah gambar merupakan daun mangga atau bukan.
+2. **Klasifikasi:** mengidentifikasi kondisi daun ke dalam delapan kategori apabila gambar terdeteksi sebagai daun mangga.
 
-## 2. Latar Belakang
+Aplikasi dikembangkan menggunakan Python, TensorFlow/Keras, dan Streamlit. Pengguna dapat mengunggah gambar, memilih model, melihat hasil prediksi, mengeksplorasi dataset, serta membandingkan hasil evaluasi model.
 
-Tanaman mangga merupakan salah satu tanaman hortikultura yang memiliki nilai ekonomi dan banyak dibudidayakan. Namun, pertumbuhan tanaman mangga dapat terganggu oleh berbagai penyakit yang menyerang bagian daun.
+## 2. Latar Belakang dan Tujuan
 
-Identifikasi penyakit daun secara manual membutuhkan pengetahuan dan ketelitian dalam mengamati karakteristik visual daun. Kesalahan identifikasi dapat menyebabkan penanganan yang kurang tepat.
+Penyakit pada daun mangga dapat memengaruhi pertumbuhan dan kesehatan tanaman. Identifikasi secara manual membutuhkan ketelitian dalam mengamati karakteristik visual daun, terutama ketika gejala beberapa penyakit memiliki kemiripan.
 
-Perkembangan teknologi Deep Learning, khususnya pengolahan citra (*image classification*), memungkinkan komputer mempelajari pola visual dari gambar untuk melakukan proses pengenalan objek dan klasifikasi.
+Teknologi Deep Learning, khususnya pengolahan citra, dapat digunakan untuk mempelajari pola visual gambar dan membantu proses identifikasi. Oleh karena itu, LeafCare AI dikembangkan sebagai implementasi Deep Learning dalam bidang pertanian.
 
-Berdasarkan permasalahan tersebut, dikembangkan LeafCare AI sebagai sistem pendeteksian dan klasifikasi penyakit daun mangga menggunakan dua pendekatan model, yaitu CNN dan MobileNetV2.
+Tujuan proyek:
 
-## 3. Tujuan Proyek
-
-Pengembangan LeafCare AI memiliki beberapa tujuan:
-
-1. Mengembangkan sistem berbasis website untuk mendeteksi gambar daun mangga.
+1. Mengembangkan aplikasi website untuk mendeteksi gambar daun mangga.
 2. Mengklasifikasikan kondisi daun mangga ke dalam kategori penyakit dan sehat.
-3. Mengimplementasikan model CNN dan MobileNetV2 dalam pengolahan citra.
-4. Membandingkan performa kedua model berdasarkan hasil evaluasi.
-5. Menampilkan hasil prediksi beserta tingkat kepercayaan model melalui antarmuka yang mudah digunakan.
-6. Menerapkan teknologi Deep Learning dalam permasalahan pertanian, khususnya identifikasi penyakit daun mangga.
+3. Mengimplementasikan CNN dan MobileNetV2 untuk pengolahan citra.
+4. Menerapkan pendekatan Two-Stage Classification.
+5. Membandingkan performa kedua model berdasarkan hasil evaluasi.
+6. Menampilkan hasil prediksi dan confidence score melalui antarmuka website.
 
-## 4. Teknologi yang Digunakan
+---
+
+## 3. Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
 |---|---|
 | Python | Bahasa pemrograman utama |
-| TensorFlow | Framework Deep Learning |
-| Keras | Pembuatan dan pelatihan model |
+| TensorFlow / Keras | Pengembangan dan pelatihan model |
 | CNN | Model klasifikasi citra |
-| MobileNetV2 | Model transfer learning |
+| MobileNetV2 | Model berbasis Transfer Learning |
 | Streamlit | Pengembangan aplikasi website |
-| NumPy | Pengolahan array dan data numerik |
+| NumPy | Pengolahan data numerik |
 | Pandas | Pengolahan data dan hasil evaluasi |
-| Matplotlib | Visualisasi grafik training |
-| Seaborn | Visualisasi confusion matrix |
+| Matplotlib / Seaborn | Visualisasi hasil |
 | Scikit-learn | Evaluasi performa model |
 | Pillow | Pemrosesan gambar |
 
----
+## 4. Fitur Aplikasi
 
-## 5. Fitur Aplikasi
+### 4.1 Scanner
 
-LeafCare AI memiliki tiga menu utama yang dapat digunakan oleh pengguna.
+Digunakan untuk melakukan deteksi dan klasifikasi gambar daun.
 
-### 5.1 Scanner
-
-Menu Scanner digunakan untuk melakukan deteksi dan klasifikasi gambar daun.
-
-Fitur yang tersedia:
-- Mengunggah gambar melalui format gambar yang didukung aplikasi.
+- Mengunggah gambar.
 - Memilih model CNN atau MobileNetV2.
-- Mendeteksi apakah gambar termasuk daun mangga atau bukan.
+- Mendeteksi apakah gambar merupakan daun mangga.
 - Mengklasifikasikan penyakit jika gambar terdeteksi sebagai daun mangga.
-- Menampilkan hasil prediksi.
-- Menampilkan confidence score atau tingkat kepercayaan prediksi.
-- Menampilkan distribusi probabilitas prediksi kelas.
+- Menampilkan hasil prediksi dan confidence score.
+- Menampilkan distribusi probabilitas prediksi.
 
-### 5.2 Dataset Explorer
+### 4.2 Dataset Explorer
 
-Menu Dataset Explorer digunakan untuk melihat dan mengeksplorasi dataset yang digunakan dalam pengembangan model.
+Digunakan untuk mengeksplorasi dataset yang digunakan dalam pengembangan model.
 
-Fitur yang tersedia:
 - Melihat informasi dataset.
 - Melihat kategori kelas.
 - Melihat contoh gambar.
-- Mengeksplorasi data gambar berdasarkan kategori.
+- Mengeksplorasi gambar berdasarkan kategori.
 
-### 5.3 Model Evaluation
+### 4.3 Model Evaluation
 
-Menu Model Evaluation digunakan untuk membandingkan performa model CNN dan MobileNetV2.
+Digunakan untuk membandingkan performa model CNN dan MobileNetV2 pada klasifikasi delapan kategori. Informasi yang ditampilkan meliputi Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix.
 
-Informasi evaluasi meliputi:
-- Accuracy.
-- Precision.
-- Recall.
-- F1-Score.
-- Confusion Matrix.
-- Perbandingan performa model.
+---
 
-## 6. Metodologi Sistem
+## 5. Metodologi Sistem
 
-LeafCare AI menerapkan pendekatan **Two-Stage Classification**, yaitu proses klasifikasi yang dilakukan melalui dua tahapan.
+LeafCare AI menerapkan pendekatan **Two-Stage Classification**.
 
-Pendekatan ini digunakan agar sistem tidak langsung mengklasifikasikan semua gambar ke dalam kategori penyakit daun mangga.
+### 5.1 Tahap Pertama: Deteksi Daun Mangga
 
-### 6.1 Alur Sistem
-
-Proses kerja sistem:
-
-1. Pengguna mengunggah gambar.
-2. Gambar melalui tahap preprocessing.
-3. Model deteksi menentukan apakah gambar merupakan daun mangga.
-4. Jika gambar bukan daun mangga, sistem menampilkan hasil Not Mango Leaf.
-5. Jika gambar merupakan daun mangga, gambar diteruskan ke model klasifikasi penyakit.
-6. Model mengidentifikasi salah satu dari delapan kategori.
-7. Sistem menampilkan hasil prediksi dan confidence score.
-
-### 6.2 Tahap Pertama: Deteksi Daun Mangga
-
-Tahap pertama bertujuan membedakan gambar daun mangga dengan gambar selain daun mangga.
-
-Tahap ini menggunakan klasifikasi biner (*binary classification*) dengan dua kelas:
+Tahap pertama menentukan apakah gambar termasuk daun mangga atau bukan.
 
 | Label | Keterangan |
 |---|---|
-| Mango_Leaf | Gambar daun mangga |
-| Not_Mango_Leaf | Gambar selain daun mangga |
+| `Mango_Leaf` | Gambar daun mangga |
+| `Not_Mango_Leaf` | Gambar selain daun mangga |
 
-Dua model yang digunakan:
-- CNN
-- MobileNetV2
+Model yang digunakan adalah CNN dan MobileNetV2. Jika gambar terdeteksi sebagai `Not_Mango_Leaf`, proses dihentikan. Jika gambar terdeteksi sebagai `Mango_Leaf`, proses dilanjutkan ke tahap klasifikasi.
 
-Jika hasil deteksi menunjukkan Not_Mango_Leaf, proses dihentikan dan sistem tidak melanjutkan klasifikasi penyakit.
+### 5.2 Tahap Kedua: Klasifikasi Penyakit
 
-### 6.3 Tahap Kedua: Klasifikasi Penyakit Daun Mangga
-
-Tahap kedua hanya dijalankan apabila gambar berhasil terdeteksi sebagai daun mangga.
-
-Tahap ini menggunakan klasifikasi multikelas (*multiclass classification*) dengan delapan kategori:
+Tahap kedua mengidentifikasi kondisi daun mangga ke dalam delapan kategori.
 
 | No. | Kelas | Keterangan |
 |---:|---|---|
 | 1 | Anthracnose | Penyakit antraknosa |
 | 2 | Bacterial Canker | Penyakit kanker bakteri |
 | 3 | Cutting Weevil | Kerusakan akibat kumbang pemotong |
-| 4 | Die Back | Gejala mati pucuk atau cabang |
+| 4 | Die Back | Gejala mati pucuk |
 | 5 | Gall Midge | Kerusakan akibat lalat puru |
-| 6 | Healthy | Daun dalam kondisi sehat |
+| 6 | Healthy | Daun sehat |
 | 7 | Powdery Mildew | Penyakit embun tepung |
 | 8 | Sooty Mould | Penyakit jamur jelaga |
 
-Dua model yang digunakan:
-- CNN
-- MobileNetV2
-
-### 6.4 Diagram Alur Klasifikasi
+### 5.3 Alur Sistem
 
 ```text
-              INPUT GAMBAR
-                    |
-                    v
-               PREPROCESSING
-                    |
-                    v
+             INPUT GAMBAR
+                   |
+                   v
+              PREPROCESSING
+                   |
+                   v
           DETEKSI DAUN MANGGA
-                    |
-             +------+------+
-             |             |
-             v             v
-        MANGO LEAF     NOT MANGO LEAF
-             |             |
-             v             v
-      KLASIFIKASI       HASIL:
-        PENYAKIT       BUKAN DAUN
-             |          MANGGA
+                   |
+             +-----+-----+
+             |           |
+             v           v
+        MANGO LEAF   NOT MANGO LEAF
+             |           |
+             v           v
+       KLASIFIKASI      HASIL:
+         PENYAKIT    BUKAN DAUN
+             |         MANGGA
              v
-       8 KATEGORI
+        8 KATEGORI
              |
              v
-       HASIL PREDIKSI
+        HASIL PREDIKSI
              |
              v
        CONFIDENCE SCORE
-
 ```
 
+---
 
-## 7. Dataset
+## 6. Dataset dan Preprocessing
 
-LeafCare AI menggunakan dataset gambar daun mangga dan gambar pembanding untuk membangun dua tahap klasifikasi.
+### 6.1 Dataset Klasifikasi Penyakit
 
-Dataset dibagi berdasarkan kebutuhan masing-masing tahap, yaitu dataset klasifikasi penyakit dan dataset deteksi daun mangga.
+Dataset utama yang digunakan adalah **Mango Leaf Disease Dataset (MLD24)** dengan delapan kategori dan total 6.400 gambar.
 
-### 7.1 Dataset Klasifikasi Penyakit Daun Mangga
+| Kategori | Jumlah |
+|---|---:|
+| Anthracnose | 800 |
+| Bacterial Canker | 800 |
+| Cutting Weevil | 800 |
+| Die Back | 800 |
+| Gall Midge | 800 |
+| Healthy | 800 |
+| Powdery Mildew | 800 |
+| Sooty Mould | 800 |
+| **Total** | **6.400** |
 
-Dataset utama yang digunakan adalah **Mango Leaf Disease Dataset (MLD24)**.
+Sumber: [Mendeley Data – MLD24](https://data.mendeley.com/datasets/6dvpywm2m2/1)  
+DOI: `10.17632/6dvpywm2m2.1`  
+Lisensi: CC BY 4.0.
 
-Dataset ini terdiri dari 8 kategori dengan total 6.400 gambar. Setiap kategori memiliki 800 gambar.
+### 6.2 Dataset Deteksi Daun Mangga
 
-| No. | Kategori | Jumlah Gambar |
-|---:|---|---:|
-| 1 | Anthracnose | 800 |
-| 2 | Bacterial Canker | 800 |
-| 3 | Cutting Weevil | 800 |
-| 4 | Die Back | 800 |
-| 5 | Gall Midge | 800 |
-| 6 | Healthy | 800 |
-| 7 | Powdery Mildew | 800 |
-| 8 | Sooty Mould | 800 |
-| | **Total** | **6.400** |
+Dataset deteksi menggunakan dua kategori, yaitu `Mango_Leaf` dan `Not_Mango_Leaf`.
 
-Dataset digunakan untuk melatih dan mengevaluasi model klasifikasi penyakit daun mangga pada tahap kedua.
+| Sumber | Penggunaan |
+|---|---|
+| MLD24 | Gambar daun mangga |
+| Mango Pest | Data tambahan daun mangga |
+| PlantDoc | Gambar daun tanaman selain mangga |
+| CIFAR-10 | Gambar objek selain daun mangga |
 
-Sumber dataset:
-- Mendeley Data: https://data.mendeley.com/datasets/6dvpywm2m2/1
-- DOI: `10.17632/6dvpywm2m2.1`
-- Lisensi: CC BY 4.0
+Sumber dataset tambahan:
 
-### 7.2 Dataset Deteksi Daun Mangga
+- [Mango Pest – Hugging Face](https://huggingface.co/datasets/Project-AgML/mango_pest_original_classification)
+- [PlantDoc – Hugging Face](https://huggingface.co/datasets/Project-AgML/plant_doc_classification)
+- [CIFAR-10 – University of Toronto](https://www.cs.toronto.edu/~kriz/cifar.html)
 
-Tahap deteksi membutuhkan dua kategori, yaitu Mango_Leaf dan Not_Mango_Leaf.
+### 6.3 Hasil Dataset Deteksi
 
-Untuk membangun dataset tersebut, digunakan beberapa sumber data:
-
-**A. Gambar daun mangga**
-
-- Dataset MLD24 sebagai sumber gambar daun mangga.
-- Dataset Mango Pest dari Hugging Face sebagai data tambahan gambar daun mangga.
-
-Sumber tambahan:
-https://huggingface.co/datasets/Project-AgML/mango_pest_original_classification
-
-Dataset Mango Pest menyediakan 510 gambar yang digunakan sebagai tambahan data kelas Mango_Leaf.
-
-**B. Gambar selain daun mangga**
-
-Data kelas Not_Mango_Leaf dikumpulkan dari dua sumber:
-
-- PlantDoc: gambar daun dari berbagai jenis tanaman selain mangga.
-- CIFAR-10: gambar objek umum sebagai contoh gambar yang bukan daun mangga.
-
-Sumber:
-- PlantDoc: https://huggingface.co/datasets/Project-AgML/plant_doc_classification
-- CIFAR-10: https://www.cs.toronto.edu/~kriz/cifar.html
-
-Data tersebut digunakan untuk membantu model membedakan daun mangga dengan gambar lain.
-
-### 7.3 Hasil Dataset Deteksi Setelah Pembersihan
-
-Sebelum digunakan untuk training, dilakukan pemeriksaan duplikasi gambar berdasarkan nilai hash gambar.
-
-Gambar duplikat dihapus agar satu gambar yang sama tidak muncul berulang kali pada dataset.
-
-Hasil dataset setelah proses pembersihan:
+Setelah proses pemeriksaan dan pembersihan duplikasi gambar, diperoleh 7.602 gambar.
 
 | Pembagian | Mango_Leaf | Not_Mango_Leaf | Total |
 |---|---:|---:|---:|
@@ -260,13 +194,9 @@ Hasil dataset setelah proses pembersihan:
 | Test | 1.002 | 120 | 1.122 |
 | **Total** | **6.803** | **799** | **7.602** |
 
-Total dataset deteksi setelah pembersihan adalah **7.602 gambar**.
+### 6.4 Pembagian Dataset MLD24
 
-Pemeriksaan hash menghasilkan 7.602 gambar unik tanpa duplikasi identik antarsplit. Pemeriksaan ini membantu mengurangi risiko kebocoran data akibat gambar yang sama muncul pada beberapa bagian dataset.
-
-### 7.4 Pembagian Dataset
-
-Dataset klasifikasi penyakit MLD24 dibagi menggunakan metode stratified split dengan komposisi:
+Dataset klasifikasi dibagi menggunakan metode stratified split.
 
 | Pembagian | Persentase | Jumlah |
 |---|---:|---:|
@@ -275,74 +205,40 @@ Dataset klasifikasi penyakit MLD24 dibagi menggunakan metode stratified split de
 | Testing | 15% | 960 |
 | **Total** | **100%** | **6.400** |
 
-Setiap kelas memiliki jumlah data yang seimbang pada masing-masing pembagian.
+Pembagian data menggunakan random seed 42.
 
-Dataset deteksi juga dibagi menjadi training, validation, dan testing. Pembagian tersebut dipertahankan setelah proses pembersihan duplikasi.
+### 6.5 Preprocessing dan Augmentation
 
-- **Training set:** digunakan untuk melatih model.
-- **Validation set:** digunakan untuk memantau performa model selama pelatihan.
-- **Testing set:** digunakan untuk mengevaluasi performa model pada data yang tidak digunakan dalam training.
+Gambar diproses sebelum dimasukkan ke model melalui tahapan:
 
-Pembagian data menggunakan random seed 42 agar proses pembagian dapat direproduksi.
+- Mengubah gambar ke format RGB.
+- Mengubah ukuran menjadi 224 × 224 piksel.
+- Mengubah gambar menjadi array numerik.
+- Melakukan normalisasi sesuai arsitektur model.
+- Mengelompokkan gambar berdasarkan label kelas.
 
-### 7.5 Preprocessing Data
-
-Sebelum dimasukkan ke model, gambar melalui beberapa tahap preprocessing.
-
-Tahapan preprocessing meliputi:
-
-1. Membaca gambar dari direktori dataset.
-2. Memastikan gambar dapat dibaca.
-3. Mengubah gambar menjadi format RGB.
-4. Mengubah ukuran gambar menjadi 224 × 224 piksel.
-5. Mengubah gambar menjadi array numerik.
-6. Melakukan normalisasi sesuai kebutuhan arsitektur model.
-7. Mengelompokkan gambar berdasarkan label kelas.
-
-Perbedaan preprocessing untuk masing-masing model:
+Perbedaan normalisasi:
 
 | Model | Preprocessing |
 |---|---|
-| CNN | Nilai piksel dibagi 255 sehingga berada pada rentang 0 sampai 1 |
-| MobileNetV2 | Menggunakan `preprocess_input` dengan rentang nilai -1 sampai 1 |
+| CNN | Nilai piksel dibagi 255 (rentang 0–1) |
+| MobileNetV2 | Menggunakan `preprocess_input` (rentang -1 sampai 1) |
 
-Ukuran input yang digunakan oleh kedua model adalah:
-
-`224 × 224 × 3`
-
-Artinya, gambar memiliki tinggi 224 piksel, lebar 224 piksel, dan 3 kanal warna RGB.
-
-### 7.6 Data Augmentation
-
-Data augmentation digunakan untuk menambah variasi gambar selama proses training.
-
-Teknik augmentasi yang diterapkan meliputi:
-
-- Random Horizontal Flip
-- Random Rotation
-- Random Zoom
-
-Augmentasi diterapkan pada data training untuk membantu model mempelajari variasi visual gambar.
-
-Data validation dan testing tidak menggunakan augmentasi acak sehingga evaluasi dilakukan menggunakan gambar yang tidak mengalami perubahan augmentasi.
+Data augmentation diterapkan pada training set menggunakan Random Horizontal Flip, Random Rotation, dan Random Zoom. Data validation dan testing tidak menggunakan augmentasi acak.
 
 ---
 
-## 8. Arsitektur Model Deep Learning
+## 7. Arsitektur Model
 
-LeafCare AI menggunakan dua arsitektur utama, yaitu Convolutional Neural Network (CNN) dan MobileNetV2.
+Dua arsitektur yang digunakan dalam proyek ini adalah CNN dan MobileNetV2.
 
-Kedua arsitektur diterapkan pada tahap deteksi daun mangga maupun tahap klasifikasi penyakit.
+### 7.1 Convolutional Neural Network (CNN)
 
-### 8.1 Convolutional Neural Network (CNN)
+CNN merupakan arsitektur Deep Learning yang digunakan untuk mempelajari karakteristik visual gambar melalui lapisan convolution dan pooling.
 
-CNN merupakan arsitektur Deep Learning yang dirancang untuk memproses data berbentuk grid, seperti gambar.
+Arsitektur CNN deteksi menggunakan:
 
-CNN mempelajari pola visual melalui beberapa lapisan sehingga dapat mengenali karakteristik gambar, seperti bentuk, tekstur, warna, dan pola tertentu.
-
-Pada tahap deteksi daun mangga, arsitektur CNN menggunakan susunan berikut:
-
-1. Input gambar berukuran 224 × 224 × 3.
+1. Input 224 × 224 × 3.
 2. Data augmentation.
 3. Convolutional Layer dengan 32 filter.
 4. Max Pooling.
@@ -351,251 +247,139 @@ Pada tahap deteksi daun mangga, arsitektur CNN menggunakan susunan berikut:
 7. Convolutional Layer dengan 128 filter.
 8. Max Pooling.
 9. Global Average Pooling.
-10. Dense Layer dengan 128 neuron dan aktivasi ReLU.
-11. Dropout sebesar 0,5.
-12. Output Layer dengan 2 neuron dan aktivasi Softmax.
+10. Dense Layer 128 neuron dengan aktivasi ReLU.
+11. Dropout 0,5.
+12. Output Layer 2 neuron dengan aktivasi Softmax.
 
 Model CNN deteksi memiliki sekitar 110.018 parameter yang dapat dilatih.
 
-Pada tahap klasifikasi penyakit, CNN menggunakan model klasifikasi 8 kelas yang telah dilatih menggunakan dataset MLD24.
+### 7.2 MobileNetV2
 
-### 8.2 MobileNetV2
+MobileNetV2 merupakan arsitektur Deep Learning yang dirancang untuk efisiensi komputasi. Model ini menggunakan pendekatan Transfer Learning dengan bobot awal dari ImageNet.
 
-MobileNetV2 merupakan arsitektur Deep Learning yang dirancang agar efisien dalam penggunaan komputasi dan jumlah parameter.
+Arsitektur MobileNetV2 deteksi menggunakan:
 
-Model ini menggunakan pendekatan *depthwise separable convolution* dan *inverted residual block* untuk mengurangi kompleksitas komputasi.
-
-MobileNetV2 pada proyek ini menggunakan bobot awal dari ImageNet melalui pendekatan **Transfer Learning**.
-
-Arsitektur MobileNetV2 untuk tahap deteksi menggunakan susunan berikut:
-
-1. Input gambar berukuran 224 × 224 × 3.
+1. Input 224 × 224 × 3.
 2. Data augmentation.
-3. MobileNetV2 sebagai feature extractor dengan `include_top=False`.
-4. Backbone MobileNetV2 dibekukan (*frozen*) selama proses training.
+3. MobileNetV2 sebagai feature extractor.
+4. Backbone dibekukan selama training.
 5. Global Average Pooling.
-6. Dropout sebesar 0,3.
-7. Dense Layer dengan 2 neuron dan aktivasi Softmax.
+6. Dropout 0,3.
+7. Dense Layer 2 neuron dengan aktivasi Softmax.
 
-Model deteksi MobileNetV2 memiliki:
-- Total parameter: 2.260.546.
-- Trainable parameters: 2.562.
-- Non-trainable parameters: 2.257.984.
+Jumlah parameter model deteksi:
 
-Pada tahap klasifikasi penyakit, digunakan model MobileNetV2 8 kelas yang telah dilatih menggunakan dataset MLD24.
+| Parameter | Jumlah |
+|---|---:|
+| Total Parameters | 2.260.546 |
+| Trainable Parameters | 2.562 |
+| Non-trainable Parameters | 2.257.984 |
 
-### 8.3 Perbandingan Arsitektur
+Pada tahap klasifikasi, kedua arsitektur menggunakan model yang telah dilatih untuk mengenali delapan kategori MLD24.
+
+### 7.3 Perbandingan Arsitektur
 
 | Aspek | CNN | MobileNetV2 |
 |---|---|---|
 | Pendekatan | Custom CNN | Transfer Learning |
-| Bobot awal | Dibangun dan dilatih dari awal | ImageNet |
+| Bobot awal | Dilatih dari awal | ImageNet |
 | Feature extraction | Convolutional layers | MobileNetV2 backbone |
 | Ukuran input | 224 × 224 × 3 | 224 × 224 × 3 |
 | Output deteksi | 2 kelas | 2 kelas |
 | Output klasifikasi | 8 kelas | 8 kelas |
 
-## 9. Proses Training Model
+---
 
-Training dilakukan secara terpisah untuk tahap deteksi dan tahap klasifikasi penyakit.
+## 8. Proses Training dan Penyimpanan Model
 
-### 9.1 Training Tahap Deteksi
+Training dilakukan secara terpisah untuk tahap deteksi dan klasifikasi penyakit.
 
-Pada tahap ini, model dilatih untuk mengenali dua kategori gambar:
+### 8.1 Konfigurasi Training
 
-- Mango_Leaf
-- Not_Mango_Leaf
+| Konfigurasi | Deteksi | Klasifikasi |
+|---|---:|---:|
+| Image Size | 224 × 224 | 224 × 224 |
+| Batch Size | 32 | 32 |
+| Maksimum Epoch | 20 | 10 |
+| Jumlah Kelas | 2 | 8 |
 
-Konfigurasi utama:
-- Ukuran gambar: 224 × 224 piksel.
-- Batch size: 32.
-- Maksimum epoch: 20.
-- Data augmentation diterapkan pada training set.
+CNN deteksi dilatih selama 20 epoch dengan checkpoint untuk menyimpan model berdasarkan validation loss terbaik.
 
-**CNN:**
-- Dilatih selama 20 epoch.
-- Menggunakan checkpoint untuk menyimpan model dengan validation loss terbaik.
+MobileNetV2 deteksi menggunakan EarlyStopping dengan patience 5. Model terbaik diperoleh pada epoch ke-16 dan bobot terbaik dipulihkan setelah training.
 
-**MobileNetV2:**
-- Maksimum 20 epoch.
-- Menggunakan EarlyStopping dengan patience 5.
-- Model terbaik diperoleh pada epoch ke-16.
-- Bobot terbaik dipulihkan setelah proses training selesai.
+Model klasifikasi CNN dan MobileNetV2 dilatih secara terpisah menggunakan dataset MLD24.
 
-### 9.2 Training Tahap Klasifikasi Penyakit
-
-Pada tahap ini, model dilatih menggunakan dataset MLD24 dengan delapan kategori penyakit dan kondisi sehat.
-
-Konfigurasi utama:
-- Ukuran gambar: 224 × 224 piksel.
-- Batch size: 32.
-- Jumlah kelas: 8.
-- Jumlah epoch: 10.
-- Data training, validation, dan testing mengikuti pembagian dataset MLD24.
-
-Model CNN dan MobileNetV2 dilatih secara terpisah agar performanya dapat dibandingkan.
-
-### 9.3 Penyimpanan Model
+### 8.2 File Model
 
 Model hasil training disimpan dalam format `.keras`.
 
-File model yang digunakan oleh aplikasi:
-
-| Tahap | Model | File |
+| Tahap | Model | Lokasi File |
 |---|---|---|
 | Deteksi | CNN | `models/detection_cnn_v2_best.keras` |
 | Deteksi | MobileNetV2 | `models/detection_mobilenet_v2_best.keras` |
 | Klasifikasi | CNN | `models/legacy_8class/cnn_best.keras` |
 | Klasifikasi | MobileNetV2 | `models/legacy_8class/mobilenet_best.keras` |
 
-Model terbaik digunakan oleh aplikasi agar proses prediksi menggunakan bobot hasil training yang telah dipilih berdasarkan proses validasi.
-
-### 9.4 Monitoring Training
-
-Selama proses training, performa model dipantau melalui:
-- Training Accuracy.
-- Validation Accuracy.
-- Training Loss.
-- Validation Loss.
-
-Hasil training disimpan dalam file CSV dan digunakan untuk membuat grafik perkembangan model.
-
-Grafik training tersedia pada direktori:
-
-`results/training_plots/`
+Hasil monitoring training disimpan pada direktori `results/training_plots/`.
 
 ---
 
-## 10. Hasil Evaluasi Model
+## 9. Hasil Evaluasi Model
 
-Evaluasi dilakukan menggunakan data testing yang tidak digunakan selama proses training.
+Evaluasi dilakukan menggunakan data testing yang tidak digunakan selama proses training. Metrik yang digunakan meliputi Accuracy, Macro Precision, Macro Recall, dan Macro F1-Score.
 
-Pengujian dibagi menjadi dua bagian:
-1. Evaluasi deteksi daun mangga.
-2. Evaluasi klasifikasi penyakit daun mangga.
+### 9.1 Evaluasi Deteksi Daun Mangga
 
-Metrik yang digunakan meliputi Accuracy, Precision, Recall, F1-Score, dan Confusion Matrix.
+Pengujian dilakukan menggunakan 1.122 gambar testing:
 
-### 10.1 Metrik Evaluasi
-
-Beberapa metrik yang digunakan dalam penelitian ini adalah:
-
-**Accuracy**
-
-Mengukur proporsi seluruh prediksi yang benar dibandingkan dengan jumlah seluruh data pengujian.
-
-**Precision**
-
-Mengukur ketepatan prediksi model terhadap suatu kelas.
-
-**Recall**
-
-Mengukur kemampuan model dalam menemukan seluruh data yang sebenarnya termasuk dalam suatu kelas.
-
-**F1-Score**
-
-Merupakan rata-rata harmonis antara Precision dan Recall.
-
-**Confusion Matrix**
-
-Digunakan untuk melihat jumlah prediksi benar dan salah pada setiap kelas.
-
-Untuk perbandingan antarkelas, hasil Macro Average juga diperhatikan agar performa setiap kelas memiliki bobot yang sama.
-
-### 10.2 Evaluasi Tahap Pertama: Deteksi Daun Mangga
-
-Pengujian deteksi dilakukan menggunakan 1.122 gambar testing dengan rincian:
 - Mango_Leaf: 1.002 gambar.
 - Not_Mango_Leaf: 120 gambar.
 
-Hasil evaluasi CNN:
+| Metrik | CNN | MobileNetV2 |
+|---|---:|---:|
+| Accuracy | 95,72% | 99,29% |
+| Macro Precision | 89,22% | 99,21% |
+| Macro Recall | 88,07% | 97,03% |
+| Macro F1-Score | 88,64% | 98,09% |
+| Prediksi Benar | 1.074 | 1.114 |
+| Prediksi Salah | 48 | 8 |
 
-| Metrik | Hasil |
-|---|---:|
-| Accuracy | 95,72% |
-| Macro Precision | 89,22% |
-| Macro Recall | 88,07% |
-| Macro F1-Score | 88,64% |
-| Jumlah Prediksi Benar | 1.074 |
-| Jumlah Prediksi Salah | 48 |
+### 9.2 Confusion Matrix Deteksi
 
-Hasil evaluasi MobileNetV2:
+Baris menunjukkan label sebenarnya, sedangkan kolom menunjukkan hasil prediksi model.
 
-| Metrik | Hasil |
-|---|---:|
-| Accuracy | 99,29% |
-| Macro Precision | 99,21% |
-| Macro Recall | 97,03% |
-| Macro F1-Score | 98,09% |
-| Jumlah Prediksi Benar | 1.114 |
-| Jumlah Prediksi Salah | 8 |
-
-### 10.3 Confusion Matrix Deteksi
-
-Urutan kelas pada confusion matrix adalah:
-1. Mango_Leaf
-2. Not_Mango_Leaf
-
-Baris menunjukkan label sebenarnya (*actual label*), sedangkan kolom menunjukkan hasil prediksi model (*predicted label*).
-
-**CNN:**
+**CNN**
 
 | Actual / Predicted | Mango_Leaf | Not_Mango_Leaf |
 |---|---:|---:|
 | Mango_Leaf | 980 | 22 |
 | Not_Mango_Leaf | 26 | 94 |
 
-**MobileNetV2:**
+**MobileNetV2**
 
 | Actual / Predicted | Mango_Leaf | Not_Mango_Leaf |
 |---|---:|---:|
 | Mango_Leaf | 1.001 | 1 |
 | Not_Mango_Leaf | 7 | 113 |
 
-Berdasarkan hasil tersebut, MobileNetV2 menghasilkan performa lebih tinggi dibandingkan CNN pada tahap deteksi.
+### 9.3 Evaluasi Klasifikasi Penyakit
 
-### 10.4 Evaluasi Tahap Kedua: Klasifikasi Penyakit
+Pengujian dilakukan menggunakan 960 gambar testing MLD24, dengan 120 gambar untuk setiap kelas.
 
-Pengujian klasifikasi dilakukan menggunakan 960 gambar testing dari dataset MLD24.
+| Metrik | CNN | MobileNetV2 |
+|---|---:|---:|
+| Accuracy | 87,71% | 98,12% |
+| Macro Precision | 88,18% | 98,15% |
+| Macro Recall | 87,71% | 98,12% |
+| Macro F1-Score | 87,77% | 98,12% |
+| Prediksi Benar | 842 | 942 |
+| Prediksi Salah | 118 | 18 |
 
-Setiap kelas memiliki 120 gambar testing sehingga jumlah data pada setiap kategori seimbang.
+### 9.4 Confusion Matrix Klasifikasi Penyakit
 
-Hasil evaluasi CNN:
+Urutan kelas: Anthracnose, Bacterial Canker, Cutting Weevil, Die Back, Gall Midge, Healthy, Powdery Mildew, dan Sooty Mould.
 
-| Metrik | Hasil |
-|---|---:|
-| Accuracy | 87,71% |
-| Macro Precision | 88,18% |
-| Macro Recall | 87,71% |
-| Macro F1-Score | 87,77% |
-| Jumlah Prediksi Benar | 842 |
-| Jumlah Prediksi Salah | 118 |
-
-Hasil evaluasi MobileNetV2:
-
-| Metrik | Hasil |
-|---|---:|
-| Accuracy | 98,12% |
-| Macro Precision | 98,15% |
-| Macro Recall | 98,12% |
-| Macro F1-Score | 98,12% |
-| Jumlah Prediksi Benar | 942 |
-| Jumlah Prediksi Salah | 18 |
-
-### 10.5 Confusion Matrix Klasifikasi Penyakit
-
-Urutan kelas yang digunakan:
-
-1. Anthracnose
-2. Bacterial_Canker
-3. Cutting_Weevil
-4. Die_Back
-5. Gall_Midge
-6. Healthy
-7. Powdery_Mildew
-8. Sooty_Mould
-
-**CNN:**
+**CNN**
 
 | Actual / Predicted | Anth. | Bact. | Cut. | Die. | Gall | Healthy | Powdery | Sooty |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -608,7 +392,7 @@ Urutan kelas yang digunakan:
 | Powdery Mildew | 0 | 1 | 0 | 0 | 6 | 0 | 109 | 4 |
 | Sooty Mould | 0 | 4 | 0 | 0 | 5 | 0 | 7 | 104 |
 
-**MobileNetV2:**
+**MobileNetV2**
 
 | Actual / Predicted | Anth. | Bact. | Cut. | Die. | Gall | Healthy | Powdery | Sooty |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -621,283 +405,166 @@ Urutan kelas yang digunakan:
 | Powdery Mildew | 0 | 0 | 0 | 0 | 3 | 3 | 113 | 1 |
 | Sooty Mould | 0 | 0 | 0 | 0 | 3 | 0 | 1 | 116 |
 
-Keterangan singkatan:
-- Anth. = Anthracnose
-- Bact. = Bacterial Canker
-- Cut. = Cutting Weevil
-- Die. = Die Back
-- Gall = Gall Midge
-- Powdery = Powdery Mildew
-- Sooty = Sooty Mould
+Keterangan singkatan: Anth. = Anthracnose, Bact. = Bacterial Canker, Cut. = Cutting Weevil, Die. = Die Back, Gall = Gall Midge, Powdery = Powdery Mildew, dan Sooty = Sooty Mould.
 
-### 10.6 Perbandingan Performa Model
+### 9.5 Analisis Hasil
 
-Berikut perbandingan hasil evaluasi kedua model pada masing-masing tahap.
+Berdasarkan hasil pengujian, MobileNetV2 memperoleh performa lebih tinggi dibandingkan CNN pada kedua tahap.
 
-**Tahap Deteksi Daun Mangga**
+- **Deteksi:** MobileNetV2 memperoleh accuracy 99,29%, sedangkan CNN memperoleh 95,72%.
+- **Klasifikasi:** MobileNetV2 memperoleh accuracy 98,12%, sedangkan CNN memperoleh 87,71%.
 
-| Metrik | CNN | MobileNetV2 |
-|---|---:|---:|
-| Accuracy | 95,72% | 99,29% |
-| Macro Precision | 89,22% | 99,21% |
-| Macro Recall | 88,07% | 97,03% |
-| Macro F1-Score | 88,64% | 98,09% |
+Hasil ini menunjukkan bahwa MobileNetV2 memberikan performa lebih baik pada dataset pengujian yang digunakan. Penggunaan bobot pretrained ImageNet menjadi salah satu faktor yang dapat mendukung kemampuan ekstraksi fitur model.
 
-**Tahap Klasifikasi Penyakit**
-
-| Metrik | CNN | MobileNetV2 |
-|---|---:|---:|
-| Accuracy | 87,71% | 98,12% |
-| Macro Precision | 88,18% | 98,15% |
-| Macro Recall | 87,71% | 98,12% |
-| Macro F1-Score | 87,77% | 98,12% |
-
-### 10.7 Analisis Hasil Evaluasi
-
-Berdasarkan hasil pengujian, MobileNetV2 memperoleh nilai evaluasi lebih tinggi dibandingkan CNN pada kedua tahap klasifikasi.
-
-Pada tahap deteksi, MobileNetV2 memperoleh accuracy sebesar 99,29%, sedangkan CNN memperoleh 95,72%.
-
-Pada tahap klasifikasi penyakit, MobileNetV2 memperoleh accuracy sebesar 98,12%, sedangkan CNN memperoleh 87,71%.
-
-Perbedaan tersebut menunjukkan bahwa MobileNetV2 memberikan performa lebih baik pada dataset pengujian yang digunakan.
-
-Salah satu faktor yang dapat memengaruhi hasil tersebut adalah penggunaan bobot pretrained ImageNet pada MobileNetV2, sehingga model memiliki fitur awal yang telah dipelajari dari dataset gambar dalam skala besar.
-
-Namun, hasil pengujian pada dataset tidak secara otomatis menjamin performa yang sama pada seluruh kondisi gambar di dunia nyata.
-
-### 10.8 Lokasi File Hasil Evaluasi
-
-Hasil evaluasi disimpan pada direktori `results/`.
-
-File hasil evaluasi klasifikasi:
-- `results/final_8class/cnn_report.csv`
-- `results/final_8class/cnn_confusion_matrix.csv`
-- `results/final_8class/mobilenetv2_report.csv`
-- `results/final_8class/mobilenetv2_confusion_matrix.csv`
-- `results/final_8class/model_comparison.csv`
-
-Grafik training:
-- `results/training_plots/detection_accuracy.png`
-- `results/training_plots/detection_loss.png`
-- `results/training_plots/classification_accuracy.png`
-- `results/training_plots/classification_loss.png`
-
-**Catatan:** Evaluasi pada menu Model Evaluation aplikasi berfokus pada model klasifikasi delapan kelas menggunakan 960 gambar testing MLD24. Hasil evaluasi deteksi dua kelas dilaporkan secara terpisah. Nilai accuracy kedua tahap tidak dijumlahkan atau digabungkan menjadi satu nilai accuracy sistem.
+> **Catatan:** Evaluasi pada menu Model Evaluation aplikasi berfokus pada klasifikasi delapan kelas menggunakan 960 gambar testing MLD24. Hasil evaluasi deteksi dua kelas dilaporkan secara terpisah. Nilai accuracy kedua tahap tidak dijumlahkan atau digabungkan menjadi satu nilai accuracy sistem.
 
 ---
 
-## 11. Struktur Direktori Proyek
-
-Berikut gambaran struktur direktori LeafCare AI:
+## 10. Struktur Direktori Proyek
 
 ```text
-
 LeafCare-AI/
-│
-├── dataset/
-│   └── split/
-│       ├── test/
-│       ├── train/
-│       └── val/
-│
-├── models/
-│   ├── detection_cnn_v2_best.keras
-│   ├── detection_mobilenet_v2_best.keras
-│   └── legacy_8class/
-│
-├── results/
-│   ├── final_8class/
-│   ├── legacy_8class/
-│   ├── training_plots/
-│   └── file hasil evaluasi dan training lainnya
-│
-├── scripts/
-│   └── file Python untuk training, testing, evaluasi,
-│       pengolahan dataset, dan pembuatan model
 │
 ├── app.py
 ├── preprocessing.py
 ├── requirements.txt
 ├── README.md
-└── .gitignore
-
+├── .gitignore
+│
+├── dataset/
+│   └── split/
+│       ├── train/
+│       ├── val/
+│       └── test/
+│
+├── models/
+│   ├── detection_cnn_v2_best.keras
+│   ├── detection_mobilenet_v2_best.keras
+│   │
+│   └── legacy_8class/
+│       ├── cnn_best.keras
+│       └── mobilenet_best.keras
+│
+├── results/
+│   ├── final_8class/
+│   ├── legacy_8class/
+│   └── training_plots/
+│
+└── scripts/
+    └── Script training, evaluasi, dan pengolahan dataset
 ```
 
-Keterangan:
-
-| File atau Folder | Fungsi |
+| File / Folder | Fungsi |
 |---|---|
-| `app.py` | Menjalankan aplikasi website LeafCare AI |
-| `preprocessing.py` | Memuat dan mempersiapkan dataset klasifikasi |
-| `requirements.txt` | Daftar library dan dependensi proyek |
+| `app.py` | Menjalankan aplikasi Streamlit |
+| `preprocessing.py` | Memuat dan mempersiapkan dataset |
+| `requirements.txt` | Daftar dependensi proyek |
+| `dataset/` | Menyimpan dataset gambar |
 | `models/` | Menyimpan model Deep Learning |
-| `models/legacy_8class/` | Menyimpan model klasifikasi penyakit delapan kelas |
-| `results/` |Menyimpan hasil training, evaluasi, dan visualisasi |
-| `dataset/` | Menyimpan dataset gambar secara lokal |
-| `scripts/` | Menyimpan kode Python pendukung proyek |
+| `results/` | Menyimpan hasil eksperimen dan evaluasi |
+| `scripts/` | Menyimpan script training, evaluasi, dan pengolahan dataset |
 | `.gitignore` | Mengatur file yang tidak disertakan dalam Git |
 
-**Catatan:** Dataset dan virtual environment tidak disertakan dalam repository GitHub karena ukurannya besar dan tidak diperlukan untuk mengunduh kode sumber.
+---
 
-## 12. Instalasi dan Persiapan Lingkungan
+## 11. Instalasi dan Menjalankan Aplikasi
 
-Untuk menjalankan LeafCare AI secara lokal, diperlukan Python dan Git.
-
-### 12.1 Clone Repository
-
-Unduh repository menggunakan perintah:
+### 11.1 Clone Repository
 
 ```bash
 git clone https://github.com/devcherie/LeafCare-AI.git
-```
-
-Masuk ke direktori proyek:
-
-```bash
 cd LeafCare-AI
 ```
 
-### 12.2 Membuat Virtual Environment
-
-Buat lingkungan virtual Python:
+### 11.2 Membuat Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Aktifkan virtual environment pada Linux atau Ubuntu:
+Aktifkan pada Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Aktifkan pada Linux atau macOS:
 
 ```bash
 source .venv/bin/activate
 ```
 
-### 12.3 Menginstal Dependensi
-
-Instal seluruh library yang diperlukan:
+### 11.3 Instalasi Dependensi
 
 ```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 12.4 Menyiapkan Dataset
+### 11.4 Menjalankan Aplikasi
 
-Dataset tidak disertakan dalam repository GitHub.
-
-Untuk menjalankan seluruh fitur yang membutuhkan dataset, pengguna perlu mengunduh dan menyiapkan dataset sesuai struktur direktori yang digunakan oleh kode program.
-
-Dataset utama klasifikasi penyakit dapat diperoleh melalui:
-
-https://data.mendeley.com/datasets/6dvpywm2m2/1
-
-Dataset deteksi daun mangga juga membutuhkan data tambahan dari sumber yang dijelaskan pada bagian Dataset.
-
-### 12.5 Menjalankan Aplikasi
-
-Setelah dependensi terpasang dan file model tersedia, jalankan:
+Pastikan dataset dan file model tersedia sesuai struktur direktori proyek, kemudian jalankan:
 
 ```bash
 streamlit run app.py
 ```
 
-Aplikasi akan dijalankan melalui server lokal Streamlit dan dapat dibuka menggunakan alamat lokal yang ditampilkan pada terminal.
-
-## 13. Deployment
-
-LeafCare AI dikembangkan menggunakan Streamlit sehingga dapat dipublikasikan melalui Streamlit Community Cloud.
-
-Gambaran tahapan deployment:
-
-1. Memastikan seluruh kode aplikasi tersedia di GitHub.
-2. Memastikan file `requirements.txt` telah disiapkan.
-3. Memastikan file model yang dibutuhkan tersedia dan dapat diakses.
-4. Membuka Streamlit Community Cloud.
-5. Menghubungkan akun GitHub.
-6. Memilih repository LeafCare-AI.
-7. Menentukan branch `main`.
-8. Menentukan file utama `app.py`.
-9. Melakukan proses deployment.
-10. Memeriksa aplikasi setelah berhasil dijalankan.
-
-Website Streamlit Community Cloud:
-
-https://share.streamlit.io/
-
-**Catatan kompatibilitas:** Versi Python dan TensorFlow pada lingkungan deployment harus saling kompatibel. Konfigurasi lokal yang berhasil belum tentu dapat langsung dijalankan pada layanan cloud. Dependensi dan ketersediaan file model perlu diperiksa kembali sebelum deployment.
+Aplikasi dapat dibuka melalui alamat lokal yang ditampilkan pada terminal.
 
 ---
 
-## 14. Keterbatasan Sistem
+## 12. Deployment
 
-Meskipun LeafCare AI telah melalui proses training dan evaluasi, terdapat beberapa keterbatasan yang perlu diperhatikan.
+LeafCare AI dipublikasikan menggunakan **Streamlit Community Cloud**.
 
-1. **Ketergantungan pada kualitas gambar**
+- **Aplikasi:** https://leafcare-ai-devcherie.streamlit.app/
+- **Streamlit Community Cloud:** https://share.streamlit.io/
+- **Repository:** https://github.com/devcherie/LeafCare-AI
 
-   Hasil prediksi dapat dipengaruhi oleh pencahayaan, resolusi, sudut pengambilan gambar, dan kualitas gambar yang diunggah.
+---
 
-2. **Keterbatasan variasi dataset**
+## 13. Keterbatasan Sistem
 
-   Dataset yang digunakan memiliki karakteristik dan variasi gambar tertentu. Kondisi gambar di dunia nyata dapat berbeda dari data training dan testing.
+1. Hasil prediksi dapat dipengaruhi oleh pencahayaan, resolusi, sudut pengambilan gambar, dan kualitas gambar.
+2. Variasi gambar pada dataset belum tentu mencakup seluruh kondisi daun di lapangan.
+3. Dataset deteksi memiliki jumlah gambar Mango_Leaf dan Not_Mango_Leaf yang berbeda.
+4. Pengujian pada dataset belum menjamin performa yang sama pada seluruh kondisi dunia nyata.
+5. Hasil prediksi merupakan informasi awal dan bukan pengganti diagnosis ahli pertanian.
 
-3. **Ketidakseimbangan kelas pada deteksi**
+---
 
-   Jumlah gambar Mango_Leaf lebih banyak dibandingkan Not_Mango_Leaf. Oleh karena itu, evaluasi tidak hanya memperhatikan accuracy, tetapi juga precision, recall, dan macro F1-score.
+## 14. Kesimpulan
 
-4. **Pengujian eksternal masih terbatas**
+LeafCare AI berhasil dikembangkan sebagai aplikasi berbasis website untuk mendeteksi daun mangga dan mengklasifikasikan penyakitnya menggunakan pendekatan Two-Stage Classification.
 
-   Pengujian tambahan menggunakan gambar di luar dataset dilakukan sebagai pemeriksaan awal. Pengujian tersebut belum cukup untuk membuktikan kemampuan generalisasi model pada seluruh kondisi lapangan.
+Dua arsitektur yang diimplementasikan adalah CNN dan MobileNetV2. Berdasarkan hasil evaluasi, MobileNetV2 memperoleh accuracy sebesar 99,29% pada tahap deteksi dan 98,12% pada tahap klasifikasi penyakit.
 
-5. **Bukan pengganti diagnosis ahli**
+Hasil tersebut menunjukkan bahwa MobileNetV2 memberikan performa lebih baik dibandingkan CNN pada dataset pengujian yang digunakan.
 
-   Hasil prediksi merupakan estimasi berdasarkan pola gambar yang dipelajari model. Hasil tersebut sebaiknya digunakan sebagai informasi awal dan bukan sebagai satu-satunya dasar pengambilan keputusan penanganan tanaman.
+Proyek ini menjadi salah satu implementasi teknologi Deep Learning dalam bidang pertanian, khususnya untuk membantu proses identifikasi penyakit daun mangga melalui citra digital.
 
-## 15. Kesimpulan
+---
 
-LeafCare AI berhasil dikembangkan sebagai aplikasi berbasis website yang menerapkan Deep Learning untuk mendeteksi daun mangga dan mengklasifikasikan penyakitnya.
+## 15. Referensi
 
-Sistem menggunakan pendekatan Two-Stage Classification yang terdiri dari deteksi daun mangga dan klasifikasi penyakit ke dalam delapan kategori.
+### Dataset
 
-Dua arsitektur yang diimplementasikan adalah CNN dan MobileNetV2. Berdasarkan hasil evaluasi pada dataset pengujian:
+1. [Mango Leaf Disease Dataset (MLD24) – Mendeley Data](https://data.mendeley.com/datasets/6dvpywm2m2/1)
+2. [Mango Pest Dataset – Hugging Face](https://huggingface.co/datasets/Project-AgML/mango_pest_original_classification)
+3. [PlantDoc Dataset – Hugging Face](https://huggingface.co/datasets/Project-AgML/plant_doc_classification)
+4. [CIFAR-10 – University of Toronto](https://www.cs.toronto.edu/~kriz/cifar.html)
 
-- Pada tahap deteksi, MobileNetV2 memperoleh accuracy sebesar 99,29%, sedangkan CNN memperoleh 95,72%.
-- Pada tahap klasifikasi penyakit, MobileNetV2 memperoleh accuracy sebesar 98,12%, sedangkan CNN memperoleh 87,71%.
+### Teknologi
 
-Berdasarkan hasil tersebut, MobileNetV2 menunjukkan performa lebih baik pada kedua tahap berdasarkan dataset pengujian yang digunakan.
+- [TensorFlow](https://www.tensorflow.org/)
+- [Keras](https://keras.io/)
+- [Streamlit](https://streamlit.io/)
+- [MobileNetV2 Research Paper](https://arxiv.org/abs/1801.04381)
+- [Scikit-learn](https://scikit-learn.org/)
 
-Aplikasi ini diharapkan dapat menjadi salah satu contoh penerapan teknologi Deep Learning dalam bidang pertanian, khususnya untuk membantu proses identifikasi penyakit daun mangga melalui citra digital.
+---
 
-## 16. Referensi Dataset
-
-Berikut sumber dataset yang digunakan dalam pengembangan LeafCare AI:
-
-1. **Mango Leaf Disease Dataset (MLD24)**  
-   Mendeley Data:  
-   https://data.mendeley.com/datasets/6dvpywm2m2/1  
-   DOI: `10.17632/6dvpywm2m2.1`  
-   Lisensi: CC BY 4.0
-
-2. **Mango Pest Dataset**  
-   Hugging Face:  
-   https://huggingface.co/datasets/Project-AgML/mango_pest_original_classification
-
-3. **PlantDoc Dataset**  
-   Hugging Face:  
-   https://huggingface.co/datasets/Project-AgML/plant_doc_classification
-
-4. **CIFAR-10 Dataset**  
-   University of Toronto:  
-   https://www.cs.toronto.edu/~kriz/cifar.html
-
-## 17. Referensi Teknologi
-
-- TensorFlow: https://www.tensorflow.org/
-- Keras: https://keras.io/
-- Streamlit: https://streamlit.io/
-- MobileNetV2: https://arxiv.org/abs/1801.04381
-- Scikit-learn: https://scikit-learn.org/
-
-## 18. Pengembang
+## 16. Pengembang
 
 **LeafCare AI** dikembangkan sebagai proyek Ujian Akhir Praktikum (UAP) mata kuliah Pembelajaran Mesin.
 
@@ -909,12 +576,11 @@ Berikut sumber dataset yang digunakan dalam pengembangan LeafCare AI:
 | Bahasa Pemrograman | Python |
 | Framework Deep Learning | TensorFlow / Keras |
 | Framework Website | Streamlit |
-| Repository | https://github.com/devcherie/LeafCare-AI |
+| GitHub Repository | [devcherie/LeafCare-AI](https://github.com/devcherie/LeafCare-AI) |
 
 ---
 
 <p align="center">
-  <b>LeafCare AI</b><br>
+  <b>🍃 LeafCare AI</b><br>
   Deep Learning for Mango Leaf Detection and Disease Classification
 </p>
-
