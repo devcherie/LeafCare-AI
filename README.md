@@ -5,7 +5,6 @@
 **Deep Learning-Based Mango Leaf Detection and Disease Classification System**
 
 - **Aplikasi:** https://leafcare-ai-devcherie.streamlit.app/
-- **Repository:** https://github.com/devcherie/LeafCare-AI
 
 ---
 
