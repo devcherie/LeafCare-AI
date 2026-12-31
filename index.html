@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafCare AI | Mango Leaf Health</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8f1;
+            color: #203b2b;
+            line-height: 1.7;
+        }
+        header {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 23px; font-weight: bold; color: #28633d; }
+        nav a {
+            color: #31563b;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+        .hero {
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            min-height: 470px;
+            background: linear-gradient(120deg, #e5f1df, #f5f8f1);
+        }
+        .hero-content { max-width: 700px; }
+        .tag {
+            color: #39804d;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+        h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+        .hero p { max-width: 590px; color: #5c7060; }
+        .button {
+            display: inline-block;
+            margin-top: 25px;
+            background: #347b49;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 9px;
+            text-decoration: none;
+        }
+        section { padding: 65px 8%; }
+        h2 { font-size: 30px; margin-bottom: 15px; }
+        .muted { color: #68786b; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-top: 28px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e3eadf;
+        }
+        .card h3 { margin-bottom: 10px; color: #347b49; }
+        .number { font-size: 30px; font-weight: bold; color: #347b49; }
+        footer {
+            background: #203b2b;
+            color: #eaf2e8;
+            padding: 28px 8%;
+            text-align: center;
+        }
+        @media(max-width:600px) {
+            header { flex-direction: column; gap: 10px; }
+            nav a { margin: 0 7px; }
+            .hero { padding-top: 65px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌿 LeafCare AI</div>
+    <nav>
+        <a href="#about">Tentang</a>
+        <a href="#models">Model</a>
+        <a href="#results">Hasil</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="tag">MANGO LEAF CLASSIFICATION</div>
+        <h1>Kenali Kesehatan Daun Mangga dengan AI.</h1>
+        <p>
+            LeafCare-AI merupakan proyek pembelajaran mesin
+            untuk mengklasifikasikan penyakit daun mangga
+            dan membedakan daun mangga dari objek non-daun mangga
+            menggunakan teknologi Deep Learning.
+        </p>
+        <a class="button" href="#about">Jelajahi Project →</a>
+    </div>
+</div>
+
+<section id="about">
+    <h2>Tentang LeafCare-AI</h2>
+    <p class="muted">
+        Proyek ini mengembangkan sistem klasifikasi citra daun
+        mangga dengan membandingkan model CNN dan MobileNetV2.
+        Sistem juga memiliki tahap deteksi untuk membedakan
+        daun mangga dan bukan daun mangga.
+    </p>
+</section>
+
+<section id="models">
+    <h2>Teknologi yang Digunakan</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>🧠 CNN</h3>
+            <p>Convolutional Neural Network untuk mempelajari pola dan fitur citra daun.</p>
+        </div>
+        <div class="card">
+            <h3>⚡ MobileNetV2</h3>
+            <p>Model Deep Learning berbasis transfer learning untuk klasifikasi citra.</p>
+        </div>
+        <div class="card">
+            <h3>🌱 Image Detection</h3>
+            <p>Membedakan citra daun mangga dan citra yang bukan daun mangga.</p>
+        </div>
+    </div>
+</section>
+
+<section id="results">
+    <h2>Hasil Pengujian Model</h2>
+    <p class="muted">Akurasi pengujian pada dataset yang digunakan.</p>
+    <div class="cards">
+        <div class="card">
+            <p>CNN</p>
+            <div class="number">82.41%</div>
+            <p class="muted">Test Accuracy</p>
+        </div>
+        <div class="card">
+            <p>MobileNetV2</p>
+            <div class="number">98.15%</div>
+            <p class="muted">Test Accuracy</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>🌿 LeafCare-AI | Machine Learning Project</p>
+    <p>© 2026</p>
+</footer>
+
+</body>
+</html>
